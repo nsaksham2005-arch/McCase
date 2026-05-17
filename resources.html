@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>McCase | Resources</title>
+    <meta
+      name="description"
+      content="McCase resources page featuring college and year-wise casebooks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 24px;
+        padding: 40px 0;
+      }
+      .resource-card {
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        border-radius: var(--radius-lg);
+      }
+      .resource-title {
+        margin-top: 12px;
+        margin-bottom: 8px;
+        font-size: 1.4rem;
+      }
+      .resource-meta {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .resource-actions {
+        margin-top: auto;
+      }
+
+      .filter-option {
+        width: 100%;
+        padding: 8px 16px;
+        border: none;
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        border-radius: var(--radius-md);
+        font-size: 0.95rem;
+        font-family: inherit;
+        color: var(--text);
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .filter-option:hover,
+      .filter-option:focus-visible {
+        background: rgba(29, 143, 82, 0.08);
+        color: var(--accent-deep);
+        outline: none;
+      }
+
+      .ab-option:hover,
+      .ab-option:focus-visible {
+        background: rgba(29, 143, 82, 0.08) !important;
+        color: var(--accent-deep) !important;
+        outline: none;
+      }
+
+      /* PDF Modal Overlay Styles */
+      .pdf-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        background: var(--bg);
+        display: block; /* Changed from flex to block */
+        overflow: auto; /* Allow native scrolling */
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+      }
+      .pdf-modal.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .viewer-header-modal {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      }
+      .viewer-header-modal h1 {
+        margin: 0;
+        font-size: 1.8rem;
+      }
+      .viewer-header-modal p {
+        margin: 4px 0 0;
+        color: var(--muted);
+      }
+      .close-viewer-btn {
+        background: var(--surface-strong);
+        border: 1px solid var(--line);
+        padding: 8px 16px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 600;
+      }
+      .close-viewer-btn:hover {
+        background: var(--accent-soft);
+      }
+      /* Tool Pill Styling */
+      .round-btn {
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        display: flex; justify-content: center; align-items: center;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        padding: 0;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+      .round-btn.active {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+      }
+      .round-btn:hover:not(.active) {
+        background: var(--bg);
+        color: var(--text);
+        border-color: var(--line);
+        box-shadow: none;
+      }
+      .viewer-tool-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+      }
+      .bottom-viewer-toolbar {
+        position: fixed;
+        bottom: 24px; left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        z-index: 1000;
+        width: max-content;
+        max-width: 90vw;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+      .viewer-frame {
+        position: relative;
+        overflow: visible;
+        display: flex;
+        justify-content: center;
+        padding: 100px 20px 140px;
+      }
+      
+      /* Fullscreen Sidebar Styles */
+      .pdf-modal.is-fullscreen {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        background: #000;
+      }
+      .pdf-modal.is-fullscreen::-webkit-scrollbar {
+        display: none;
+      }
+      .pdf-modal.is-fullscreen .viewer-header-modal {
+        display: none;
+      }
+      .pdf-modal.is-fullscreen .viewer-frame {
+        padding: 0;
+        min-height: 100vh;
+        align-items: center;
+      }
+      #toggleSidebarBtn {
+        display: none;
+      }
+      .pdf-modal.is-fullscreen #toggleSidebarBtn {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 50%;
+        transform: translateX(-50%);
+        z-index: 1001;
+        width: 48px; height: 24px;
+        border-radius: 8px 8px 0 0;
+        align-items: center;
+        justify-content: center;
+        background: rgba(40, 40, 40, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: none;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.9);
+        transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .pdf-modal.is-fullscreen #toggleSidebarBtn svg {
+        transition: transform 0.3s ease;
+      }
+      .pdf-modal.is-fullscreen.show-sidebar #toggleSidebarBtn {
+        bottom: 50px;
+      }
+      .pdf-modal.is-fullscreen.show-sidebar #toggleSidebarBtn svg {
+        transform: rotate(180deg);
+      }
+      
+      .pdf-modal.is-fullscreen .bottom-viewer-toolbar {
+        bottom: 8px; left: 50%;
+        transform: translate(-50%, 150%);
+        width: auto;
+        max-width: 90vw;
+        border-radius: 999px;
+        background: rgba(40, 40, 40, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 4px 12px;
+        gap: 10px;
+        flex-direction: row;
+        opacity: 0;
+        pointer-events: none;
+        backdrop-filter: blur(12px);
+        color: rgba(255, 255, 255, 0.9);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+      }
+      .pdf-modal.is-fullscreen.show-sidebar .bottom-viewer-toolbar {
+        transform: translate(-50%, 0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .pdf-modal.is-fullscreen .viewer-tool-group {
+        gap: 4px;
+        flex-direction: row;
+      }
+      .pdf-modal.is-fullscreen .viewer-tool-group span {
+        font-size: 0.8rem !important;
+      }
+      .pdf-modal.is-fullscreen .round-btn {
+        width: 28px; height: 28px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.7);
+        border: none;
+      }
+      .pdf-modal.is-fullscreen .round-btn svg {
+        width: 14px; height: 14px;
+      }
+      .pdf-modal.is-fullscreen .round-btn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+      }
+      .pdf-modal.is-fullscreen .round-btn.active {
+        background: var(--accent);
+        color: #fff;
+      }
+      .pdf-modal.is-fullscreen #zoomOut,
+      .pdf-modal.is-fullscreen #zoomLabel,
+      .pdf-modal.is-fullscreen #zoomIn {
+        display: none;
+      }
+      .pdf-modal.is-fullscreen #zoomOut,
+      .pdf-modal.is-fullscreen #zoomLabel,
+      .pdf-modal.is-fullscreen #zoomIn {
+        display: none;
+      }
+      #colorDropdown.is-hidden,
+      #widthDropdown.is-hidden {
+        display: none !important;
+      }
+      /* Remove arrows from number input */
+      input[type="number"]::-webkit-inner-spin-button, 
+      input[type="number"]::-webkit-outer-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero contact-hero">
+        <nav class="topbar">
+          <a class="brand" href="./index.html" aria-label="McCase home">
+            <img class="brand-logo" src="./logos/mccaselogo.png" alt="McCase" />
+          </a>
+          <div class="topbar-links">
+            <a href="./contact.html">Contact Us</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="repository-header" style="margin-top: 40px;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;">
+            <div>
+              <h2 style="font-family: 'Archivo Black', sans-serif; font-size: 3rem; margin: 0; text-transform: none; letter-spacing: -0.04em; color: #101311;">School-first case book access</h2>
+            </div>
+            <p id="resourceSummary" style="color: var(--muted); font-size: 1.05rem; font-weight: 500; margin: 0;">0 colleges and 0 case books shown.</p>
+          </div>
+        </section>
+
+        <div class="control-strip glass-card" style="margin-top: 32px; margin-bottom: 32px; padding: 24px; border-radius: var(--radius-xl);">
+          <div class="search-wrap">
+            <label class="filter-label" style="margin-left: 8px;">Search Bar</label>
+            <input type="text" id="searchInput" placeholder="Search by college, year, title, or topic">
+          </div>
+          <div class="filters">
+            <div class="custom-dropdown" id="collegeDropdownWrap" style="position: relative;">
+              <label class="filter-label" style="margin-left: 8px;">College</label>
+              <button class="dropdown-trigger" id="collegeDropdownBtn" style="border-radius: 16px;">
+                <div class="dropdown-icon" style="border-radius: 12px; background: rgba(29, 143, 82, 0.08);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                </div>
+                <div class="dropdown-copy">
+                  <strong style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; letter-spacing: 0;">College</strong>
+                  <span class="dropdown-value" id="collegeFilterVal" style="font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;">All colleges</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="collegeFilterMenu" class="filter-dropdown-menu hidden-dropdown" style="position: absolute; top: calc(100% + 8px); left: 0; background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: var(--radius-lg); padding: 8px; display: none; flex-direction: column; gap: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); z-index: 200; min-width: 200px; max-height: 300px; overflow-y: auto;"></div>
+            </div>
+            <div class="custom-dropdown" id="yearDropdownWrap" style="position: relative;">
+              <label class="filter-label" style="margin-left: 8px;">Year</label>
+              <button class="dropdown-trigger" id="yearDropdownBtn" style="border-radius: 16px;">
+                <div class="dropdown-icon" style="border-radius: 12px; background: rgba(29, 143, 82, 0.08);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <div class="dropdown-copy">
+                  <strong style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; letter-spacing: 0;">Year</strong>
+                  <span class="dropdown-value" id="yearFilterVal" style="font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;">All years</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="yearFilterMenu" class="filter-dropdown-menu hidden-dropdown" style="position: absolute; top: calc(100% + 8px); left: 0; background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: var(--radius-lg); padding: 8px; display: none; flex-direction: column; gap: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); z-index: 200; min-width: 150px; max-height: 300px; overflow-y: auto;"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="repository-view-section">
+          
+
+          <div class="split-layout" style="display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; margin-bottom: 80px; align-items: start;">
+            <!-- Left side: Colleges list -->
+            <div id="collegesContainer" class="colleges-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+
+            <!-- Right side: Selection detail -->
+            <div class="selection-panel glass-card" id="selectionPanel" style="padding: 32px; border-radius: var(--radius-xl); background: white; display: flex; flex-direction: column; align-self: start; position: sticky; top: 140px; height: fit-content; min-height: 240px; width: 100%; min-width: 0; overflow: hidden;">
+              <p class="eyebrow" style="color: var(--accent-deep); margin: 0 0 16px 0;">SELECTION</p>
+              <h3 id="selTitle" style="font-size: 1.55rem; margin: 0 0 16px 0; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; white-space: normal; line-height: 1.12; overflow-wrap: anywhere;">Choose a year button</h3>
+              <p id="selDesc" style="color: var(--text); margin: 0 0 20px 0; font-size: 1.05rem; line-height: 1.6;">Each college row exposes its available years on the right. Click a year to open the exact case book entry and open PDF viewer.</p>
+              <span id="selPill" style="display: none !important;"></span>
+              
+              <div style="display: flex; align-items: stretch; margin-top: auto;">
+                <span id="selMeta" style="display: none !important;"></span>
+                <button id="selBtn" class="button" style="padding: 12px 26px; border-radius: 99px; font-weight: 600; font-size: 1rem; background: #95c8a7; color: white; border: none; cursor: default; pointer-events: none; width: 100%;">PDF Viewer</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="closing-mark">
+          <p>More things coming soon</p>
+          <div class="closing-brand" aria-label="McCase">
+            <img class="closing-brand-logo" src="./logos/mccaselogo.png" alt="McCase" />
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- PDF Modal Overlay -->
+    <div id="pdfModal" class="pdf-modal is-hidden">
+      <header class="viewer-header-modal">
+        <div style="flex: 1; min-width: 0;">
+          <h1 id="viewerTitle" style="max-width: none; font-size: 1.8rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0;">Opening case book...</h1>
+          <p id="viewerMeta" style="margin: 4px 0 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Read inside McCase. Notes and highlights stay on this device only.</p>
+        </div>
+        <button id="closeViewer" class="close-viewer-btn" style="margin-left: 20px; flex-shrink: 0;">Close Viewer</button>
+      </header>
+
+      <section class="viewer-frame">
+        <div id="viewerMessage" class="viewer-message is-hidden" style="position: absolute; top: 20px; width: 100%; text-align: center;"></div>
+        <div id="pdfCanvasShell" style="position: relative; display: inline-block; line-height: 0;">
+          <div id="bookmarkRail" style="position: absolute; left: 0; top: 92px; transform: translateX(calc(-100% - 12px)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 5;"></div>
+          <button id="bookmarkPageBtn" type="button" title="Bookmark this page" style="position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; border-radius: 12px; border: 1px solid rgba(16,19,17,0.08); background: rgba(255,255,255,0.38); backdrop-filter: blur(8px); color: rgba(16,19,17,0.55); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 6; opacity: 0.72; transition: all 0.18s ease;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+          <canvas id="pdfCanvas" style="box-shadow: 0 10px 30px rgba(0,0,0,0.15); max-width: 100%; background: white; display: block;"></canvas>
+          <canvas class="annotation-layer" style="position: absolute; top: 0; left: 0; touch-action: none;"></canvas>
+        </div>
+      </section>
+
+      <!-- Toggle Sidebar Button (Fullscreen Only) -->
+      <button id="toggleSidebarBtn" title="Toggle Tools">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      </button>
+
+      <!-- Pill Toolbar -->
+      <section class="bottom-viewer-toolbar" aria-label="Reader tools">
+        
+        <div class="viewer-tool-group">
+          <button type="button" class="viewer-tool round-btn" id="prevPage" title="Previous Page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <span style="font-size: 0.95rem; font-weight: 600; text-align: center; display: flex; align-items: center; gap: 4px;">Page <input type="number" id="pageNumInput" value="1" min="1" style="width: 40px; text-align: center; font-size: 0.95rem; font-weight: 600; border: 1px solid var(--line); border-radius: 4px; background: transparent; padding: 2px 0; color: inherit; -moz-appearance: textfield;" /> of <span id="pageCount">?</span></span>
+          <button type="button" class="viewer-tool round-btn" id="nextPage" title="Next Page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <div class="viewer-tool-group">
+          <button type="button" class="viewer-tool round-btn" data-tool="pen" title="Marker Tool">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+          </button>
+          <button type="button" class="viewer-tool round-btn" data-tool="highlight" title="Highlighter Tool">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-6 6v3h9l3-3"></path><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></svg>
+          </button>
+          
+          <div style="position: relative; display: flex; align-items: center;">
+            <button type="button" id="colorPickerBtn" style="width: 24px; height: 24px; padding: 0; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; cursor: pointer; background: #0E783F;" title="Pick Color"></button>
+            <div id="colorDropdown" class="is-hidden" style="position: absolute; bottom: calc(100% + 16px); left: 50%; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: flex; gap: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); z-index: 1000;">
+              <div class="color-opt" data-c="#000000" style="width: 22px; height: 22px; border-radius: 50%; background: #000000; cursor: pointer; border: 1px solid rgba(255,255,255,0.2);"></div>
+              <div class="color-opt" data-c="#D93025" style="width: 22px; height: 22px; border-radius: 50%; background: #D93025; cursor: pointer; border: 1px solid rgba(255,255,255,0.2);"></div>
+              <div class="color-opt" data-c="#0E783F" style="width: 22px; height: 22px; border-radius: 50%; background: #0E783F; cursor: pointer; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text);"></div>
+              <div class="color-opt" data-c="#1A73E8" style="width: 22px; height: 22px; border-radius: 50%; background: #1A73E8; cursor: pointer; border: 1px solid rgba(255,255,255,0.2);"></div>
+              <div class="color-opt" data-c="#F4B400" style="width: 22px; height: 22px; border-radius: 50%; background: #F4B400; cursor: pointer; border: 1px solid rgba(255,255,255,0.2);"></div>
+            </div>
+            <input type="hidden" id="strokeColor" value="#0E783F" />
+          </div>
+
+          <div style="position: relative; display: flex; align-items: center;">
+            <button type="button" id="strokeWidthBtn" class="viewer-tool round-btn" title="Stroke Thickness">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+            <div id="widthDropdown" class="is-hidden" style="position: absolute; bottom: calc(100% + 16px); left: 50%; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: flex; gap: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); z-index: 1000;">
+              <div class="width-opt" data-w="2" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;">
+                <div style="width: 4px; height: 4px; border-radius: 50%; background: var(--text);"></div>
+              </div>
+              <div class="width-opt active" data-w="4" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; background: rgba(0,0,0,0.1);">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--text);"></div>
+              </div>
+              <div class="width-opt" data-w="8" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;">
+                <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--text);"></div>
+              </div>
+            </div>
+            <input type="hidden" id="strokeWidth" value="4" />
+          </div>
+
+          <button type="button" class="viewer-tool round-btn" id="undoStroke" title="Undo Last Stroke">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"></path></svg>
+          </button>
+          <button type="button" class="viewer-tool round-btn" id="clearPage" title="Clear All Drawings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+        </div>
+
+        <div class="viewer-tool-group">
+          <button type="button" class="viewer-tool round-btn" id="zoomOut" title="Zoom Out">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <span id="zoomLabel" class="viewer-zoom-label" style="min-width: 50px; text-align: center; font-weight: 600;">100%</span>
+          <button type="button" class="viewer-tool round-btn" id="zoomIn" title="Zoom In">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <button type="button" class="viewer-tool round-btn" id="fullscreenToggle" title="Toggle Fullscreen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./pdf-modal.js?v=11"></script>
+    <script>
+const COLLEGES_DATA = [
+  {
+    "name": "IIM Ahmedabad",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020",
+      "2019",
+      "2018"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Ahmedabad/2025.pdf",
+      "2024": "./Casebooks/IIM Ahmedabad/2024.pdf",
+      "2023": "./Casebooks/IIM Ahmedabad/2023.pdf",
+      "2022": "./Casebooks/IIM Ahmedabad/2022.pdf",
+      "2021": "./Casebooks/IIM Ahmedabad/2021.pdf",
+      "2020": "./Casebooks/IIM Ahmedabad/2020.pdf",
+      "2019": "./Casebooks/IIM Ahmedabad/2019.pdf",
+      "2018": "./Casebooks/IIM Ahmedabad/2018.pdf"
+    }
+  },
+  {
+    "name": "IIM Bangalore",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021"
+    ],
+    "files": {
+      "2025": {
+        "A": "./Casebooks/IIM Bangalore/2025-A.pdf",
+        "B": "./Casebooks/IIM Bangalore/2025-B.pdf"
+      },
+      "2024": {
+        "A": "./Casebooks/IIM Bangalore/2024-A.pdf",
+        "B": "./Casebooks/IIM Bangalore/2024-B.pdf"
+      },
+      "2023": {
+        "A": "dummy.pdf",
+        "B": "./Casebooks/IIM Bangalore/2023-B.pdf"
+      },
+      "2022": {
+        "A": "./Casebooks/IIM Bangalore/2022-A.pdf",
+        "B": "./Casebooks/IIM Bangalore/2022-B.pdf"
+      },
+      "2021": {
+        "A": "./Casebooks/IIM Bangalore/2021-A.pdf",
+        "B": "./Casebooks/IIM Bangalore/2021-B.pdf"
+      }
+    }
+  },
+  {
+    "name": "IIM Calcutta",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Calcutta/2025.pdf",
+      "2024": "./Casebooks/IIM Calcutta/2024.pdf",
+      "2023": "./Casebooks/IIM Calcutta/2023.pdf",
+      "2022": "./Casebooks/IIM Calcutta/2022.pdf",
+      "2021": "./Casebooks/IIM Calcutta/2021.pdf",
+      "2020": "./Casebooks/IIM Calcutta/2020.pdf"
+    }
+  },
+  {
+    "name": "ISB",
+    "years": [
+      "2025",
+      "2023"
+    ],
+    "files": {
+      "2025": "./Casebooks/ISB/2025.pdf",
+      "2023": "./Casebooks/ISB/2023.pdf"
+    }
+  },
+  {
+    "name": "FMS",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2021",
+      "2020"
+    ],
+    "files": {
+      "2025": "./Casebooks/FMS/2025.pdf",
+      "2024": "./Casebooks/FMS/2024.pdf",
+      "2023": "./Casebooks/FMS/2023.pdf",
+      "2021": "./Casebooks/FMS/2021.pdf",
+      "2020": "./Casebooks/FMS/2020.pdf"
+    }
+  },
+  {
+    "name": "XLRI",
+    "years": [
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020",
+      "2019",
+      "2018"
+    ],
+    "files": {
+      "2024": "./Casebooks/XLRI/2024.pdf",
+      "2023": "./Casebooks/XLRI/2023.pdf",
+      "2022": "./Casebooks/XLRI/2022.pdf",
+      "2021": "./Casebooks/XLRI/2021.pdf",
+      "2020": "./Casebooks/XLRI/2020.pdf",
+      "2019": "./Casebooks/XLRI/2019.pdf",
+      "2018": "./Casebooks/XLRI/2018.pdf"
+    }
+  },
+  {
+    "name": "IIM Lucknow",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Lucknow/2025.pdf",
+      "2024": "./Casebooks/IIM Lucknow/2024.pdf",
+      "2023": "./Casebooks/IIM Lucknow/2023.pdf",
+      "2022": "./Casebooks/IIM Lucknow/2022.pdf",
+      "2021": "./Casebooks/IIM Lucknow/2021.pdf",
+      "2020": "./Casebooks/IIM Lucknow/2020.pdf"
+    }
+  },
+  {
+    "name": "MDI",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "files": {
+      "2025": "./Casebooks/MDI/2025.pdf",
+      "2024": "./Casebooks/MDI/2024.pdf",
+      "2023": "./Casebooks/MDI/2023.pdf",
+      "2022": "./Casebooks/MDI/2022.pdf"
+    }
+  },
+  {
+    "name": "IIM Kozhikode",
+    "years": [
+      "2025",
+      "2024",
+      "2022"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Kozhikode/2025.pdf",
+      "2024": "./Casebooks/IIM Kozhikode/2024.pdf",
+      "2022": "./Casebooks/IIM Kozhikode/2022.pdf"
+    }
+  },
+  {
+    "name": "IIM Indore",
+    "years": [
+      "2025",
+      "2024",
+      "2023"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Indore/2025.pdf",
+      "2024": "./Casebooks/IIM Indore/2024.pdf",
+      "2023": "./Casebooks/IIM Indore/2023.pdf"
+    }
+  },
+  {
+    "name": "BITSOM",
+    "years": [
+      "2023"
+    ],
+    "files": {
+      "2023": "./Casebooks/BITSOM/2023.pdf"
+    }
+  },
+  {
+    "name": "SRCC",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021"
+    ],
+    "files": {
+      "2025": "./Casebooks/SRCC/2025.pdf",
+      "2024": "./Casebooks/SRCC/2024.pdf",
+      "2023": "./Casebooks/SRCC/2023.pdf",
+      "2022": "./Casebooks/SRCC/2022.pdf",
+      "2021": "./Casebooks/SRCC/2021.pdf"
+    }
+  },
+  {
+    "name": "IIT Delhi",
+    "years": [
+      "2025"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIT Delhi/2025.pdf"
+    }
+  },
+  {
+    "name": "IIT Bombay",
+    "years": [
+      "2025"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIT Bombay/2025.pdf"
+    }
+  },
+  {
+    "name": "Hindu College",
+    "years": [
+      "2024",
+      "2021"
+    ],
+    "files": {
+      "2024": "./Casebooks/Hindu College/2024.pdf",
+      "2021": "./Casebooks/Hindu College/2021.pdf"
+    }
+  },
+  {
+    "name": "IIM Udaipur",
+    "years": [
+      "2025",
+      "2023",
+      "2021"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Udaipur/2025.pdf",
+      "2023": "./Casebooks/IIM Udaipur/2023.pdf",
+      "2021": "./Casebooks/IIM Udaipur/2021.pdf"
+    }
+  },
+  {
+    "name": "IIM Rohtak",
+    "years": [
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "files": {
+      "2024": "./Casebooks/IIM Rohtak/2024.pdf",
+      "2023": "./Casebooks/IIM Rohtak/2023.pdf",
+      "2022": "./Casebooks/IIM Rohtak/2022.pdf"
+    }
+  },
+  {
+    "name": "IIM Visakhapatnam",
+    "years": [
+      "2024",
+      "2023"
+    ],
+    "files": {
+      "2024": "./Casebooks/IIM Visakhapatnam/2024.pdf",
+      "2023": "./Casebooks/IIM Visakhapatnam/2023.pdf"
+    }
+  },
+  {
+    "name": "DTU",
+    "years": [
+      "2025",
+      "2023",
+      "2022",
+      "2021"
+    ],
+    "files": {
+      "2025": "./Casebooks/DTU/2025.pdf",
+      "2023": "./Casebooks/DTU/2023.pdf",
+      "2022": "./Casebooks/DTU/2022.pdf",
+      "2021": "./Casebooks/DTU/2021.pdf"
+    }
+  },
+  {
+    "name": "IIM Raipur",
+    "years": [
+      "2024",
+      "2023"
+    ],
+    "files": {
+      "2024": "./Casebooks/IIM Raipur/2024.pdf",
+      "2023": "./Casebooks/IIM Raipur/2023.pdf"
+    }
+  },
+  {
+    "name": "IIM Ranchi",
+    "years": [
+      "2023"
+    ],
+    "files": {
+      "2023": "./Casebooks/IIM Ranchi/2023.pdf"
+    }
+  },
+  {
+    "name": "Ramjas College",
+    "years": [
+      "2023",
+      "2022"
+    ],
+    "files": {
+      "2023": "./Casebooks/Ramjas College/2023.pdf",
+      "2022": "./Casebooks/Ramjas College/2022.pdf"
+    }
+  },
+  {
+    "name": "IIM Bodh Gaya",
+    "years": [
+      "2024",
+      "2023"
+    ],
+    "files": {
+      "2024": "./Casebooks/IIM Bodh Gaya/2024.pdf",
+      "2023": "./Casebooks/IIM Bodh Gaya/2023.pdf"
+    }
+  }
+];
+
+      const COLLEGE_CREDITS = {
+        "IIM Ahmedabad": { society: "Consult Club", linkedin: "https://www.linkedin.com/company/consult-club-iim-ahmedabad/", instagram: "https://www.instagram.com/consultclub_iima/" },
+        "IIM Bangalore": { society: "ICON", linkedin: "https://www.linkedin.com/company/icon-iimbconsultingclub/", instagram: "https://www.instagram.com/icon_iimbconsultingclub/" },
+        "IIM Calcutta": { society: "Consult Club", linkedin: "https://www.linkedin.com/company/consult-club-iim-calcutta/", instagram: "https://www.instagram.com/iimcconsultclub/" },
+        "FMS": { society: "The Consulting Club", linkedin: "https://www.linkedin.com/in/conclubfms/", instagram: "https://www.instagram.com/conclubfms/" },
+        "IIM Lucknow": { society: "The Consulting & Strategy Club", linkedin: "https://www.linkedin.com/company/consulting-and-strategy-club-iim-lucknow/", instagram: "https://www.instagram.com/consultclub_iiml/" },
+        "IIM Indore": { society: "Consulting Club", linkedin: "https://www.linkedin.com/company/consulting-club-iim-indore/", instagram: "https://www.instagram.com/consult_iimi/" },
+        "XLRI": { society: "Consulting and Research Undertaking (CRUX)", linkedin: "https://www.linkedin.com/company/crux-xlri/", instagram: "https://www.instagram.com/crux_xlri/" },
+        "SRCC": { society: "Shri Ram Consulting & Research Centre", linkedin: "https://www.linkedin.com/company/shri-ram-consulting-and-research-centre/", instagram: "https://www.instagram.com/srcrc.srcc/?hl=en" },
+        "Hindu College": { society: "Hindu Consulting Group", linkedin: "https://www.linkedin.com/company/hindu-consulting-group/posts/?feedView=all", instagram: "https://www.instagram.com/hinduconsulting/" },
+        "IIT Delhi": { society: "Consulere", linkedin: "https://www.linkedin.com/company/consulere-dms-iit-delhi/", instagram: "https://www.instagram.com/consulere_dms/" },
+        "IIT Bombay": { society: "Consulting Core Group", linkedin: "https://www.linkedin.com/company/consulting-core-group-iit-bombay/", instagram: "https://www.instagram.com/ccg_iitb/" },
+        "BITSOM": { society: "BCC", linkedin: null, instagram: null },
+        "IIM Visakhapatnam": { society: "Consulting Club", linkedin: "https://www.linkedin.com/company/consultingclub-iimv/", instagram: "https://www.instagram.com/consultingclub_iimv/" },
+        "IIM Raipur": { society: "Consulere", linkedin: "https://www.linkedin.com/company/consulere-consulting-club-iimraipur/", instagram: "https://www.instagram.com/consulere_iimraipur/" },
+        "IIM Ranchi": { society: "Conundrum", linkedin: "https://www.linkedin.com/in/consultingclub-iimranchi/", instagram: "https://www.instagram.com/conundrum_iimranchi/" },
+        "IIM Bodh Gaya": { society: "Stracon", linkedin: "https://www.linkedin.com/company/stracon-the-strategy-and-consulting-club-iim-bodhgaya/", instagram: "https://www.instagram.com/stracon_iimbg/" },
+        "IIM Rohtak": { society: "Wazir", linkedin: "https://www.linkedin.com/company/wazir-snc-iimrohtak/", instagram: "https://www.instagram.com/wazir_iimrohtak/" },
+        "ISB": { society: "Consulting Club", linkedin: "https://www.linkedin.com/company/consulting-club-isb/posts/", instagram: "https://www.instagram.com/consultingclub_mohali/" },
+        "IIM Udaipur": { society: "Consultu", linkedin: "https://www.linkedin.com/company/consultu/", instagram: "https://www.instagram.com/consultu.iimu/" },
+        "DTU": { society: "180 DC", linkedin: "https://www.linkedin.com/company/180dc-dtu/", instagram: "https://www.instagram.com/180dc.dtu/" },
+        "IIM Kozhikode": { society: "Konsult Group", linkedin: "https://www.linkedin.com/in/konsultiimk/", instagram: "https://www.instagram.com/thekonsultgroup_iimk/" },
+        "MDI": { society: "Strategist", linkedin: "https://www.linkedin.com/company/strategist-mdi/", instagram: "https://www.instagram.com/strategist_mdi/" },
+        "Ramjas College": { society: "Ramjas Consulting Society", linkedin: "https://www.linkedin.com/company/ramjas-consulting-society/", instagram: "https://www.instagram.com/ramjasconsultingsociety/?hl=en" }
+      };
+
+      function getCollegeCredits(collegeName) {
+          return COLLEGE_CREDITS[collegeName] || { society: collegeName, linkedin: null, instagram: null };
+      }
+
+      function createSocialIcon(type, href) {
+          const link = document.createElement(href ? 'a' : 'span');
+          link.className = 'social-pill';
+          link.style.width = '42px';
+          link.style.height = '42px';
+          link.style.borderRadius = '999px';
+          link.style.display = 'inline-flex';
+          link.style.alignItems = 'center';
+          link.style.justifyContent = 'center';
+          link.style.border = '1px solid rgba(29, 143, 82, 0.12)';
+          link.style.boxSizing = 'border-box';
+          link.style.overflow = 'hidden';
+
+          if (href) {
+              link.href = href;
+              link.target = '_blank';
+              link.rel = 'noreferrer';
+              link.setAttribute('aria-label', `${type} page`);
+              link.style.cursor = 'pointer';
+              link.style.background = 'var(--accent-soft)';
+          } else {
+              link.setAttribute('aria-hidden', 'true');
+              link.style.opacity = '0.35';
+              link.style.cursor = 'default';
+              link.style.background = 'rgba(29, 143, 82, 0.08)';
+          }
+
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', '20');
+          svg.setAttribute('height', '20');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', href ? 'var(--accent-deep)' : '#7b8a81');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.style.display = 'block';
+
+          if (type === 'linkedin') {
+              svg.innerHTML = '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle>';
+          } else {
+              svg.innerHTML = '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>';
+          }
+
+          link.appendChild(svg);
+          return link;
+      }
+
+      const container = document.getElementById('collegesContainer');
+
+      const activeStyle = '1px solid rgba(29, 143, 82, 0.4)';
+      const activeBg = 'white';
+      const activeColor = 'var(--accent-deep)';
+
+      const inactiveStyle = '1.5px dashed rgba(16, 19, 17, 0.15)';
+      const inactiveBg = 'transparent';
+      const inactiveColor = 'var(--muted)';
+
+      function createYearButton(college, year, fileObj) {
+          const btn = document.createElement('button');
+          btn.className = 'year-button';
+          btn.textContent = year;
+          
+          btn.style.width = '56px';
+          btn.style.height = '56px';
+          btn.style.borderRadius = '50%';
+          btn.style.border = inactiveStyle;
+          btn.style.background = inactiveBg;
+          btn.style.color = inactiveColor;
+          btn.style.fontWeight = '500';
+          btn.style.fontSize = '1rem';
+          btn.style.cursor = 'pointer';
+          btn.style.display = 'flex';
+          btn.style.alignItems = 'center';
+          btn.style.justifyContent = 'center';
+          btn.style.fontFamily = 'inherit';
+          btn.style.transition = 'all 0.2s ease';
+          btn.style.position = 'relative';
+
+          btn.dataset.college = college;
+          btn.dataset.year = year;
+          
+          if (typeof fileObj === 'object') {
+              btn.dataset.fileObj = JSON.stringify(fileObj);
+          } else {
+              btn.dataset.file = fileObj || 'dummy.pdf';
+          }
+
+          return btn;
+      }
+
+      
+      let currentCollegeFilter = 'All colleges';
+      let currentYearFilter = 'All years';
+      let currentSearchQuery = '';
+
+      function populateFilters() {
+          const collMenu = document.getElementById('collegeFilterMenu');
+          const yearMenu = document.getElementById('yearFilterMenu');
+          
+          let cHTML = `<button class="filter-option" data-type="college" data-val="All colleges">All colleges</button>`;
+          COLLEGES_DATA.forEach(c => {
+              cHTML += `<button class="filter-option" data-type="college" data-val="${c.name}">${c.name}</button>`;
+          });
+          collMenu.innerHTML = cHTML;
+          
+          let yHTML = `<button class="filter-option" data-type="year" data-val="All years">All years</button>`;
+          const allYears = new Set();
+          COLLEGES_DATA.forEach(c => c.years.forEach(y => allYears.add(y)));
+          const sortedYears = Array.from(allYears).sort((a,b)=>b-a);
+          sortedYears.forEach(y => {
+              yHTML += `<button class="filter-option" data-type="year" data-val="${y}">${y}</button>`;
+          });
+          yearMenu.innerHTML = yHTML;
+      }
+
+      function getBookCountForYear(fileEntry) {
+          if (!fileEntry || fileEntry === 'dummy.pdf') return 0;
+          if (typeof fileEntry === 'object') return Object.keys(fileEntry).length;
+          return 1;
+      }
+
+      function getVisibleYears(collegeData) {
+          if (currentYearFilter !== 'All years') {
+              return collegeData.years.filter((year) => year === currentYearFilter);
+          }
+          return [...collegeData.years];
+      }
+
+      function getFilteredColleges() {
+          return COLLEGES_DATA.filter((collegeData) => {
+              const matchSearch = currentSearchQuery === '' || collegeData.name.toLowerCase().includes(currentSearchQuery);
+              const matchCollege = currentCollegeFilter === 'All colleges' || collegeData.name === currentCollegeFilter;
+              const visibleYears = getVisibleYears(collegeData);
+              return matchSearch && matchCollege && visibleYears.length > 0;
+          });
+      }
+
+      function countVisibleBooks(collegeData) {
+          return getVisibleYears(collegeData).reduce((total, year) => {
+              return total + getBookCountForYear(collegeData.files[year]);
+          }, 0);
+      }
+
+      function applyFilters() {
+          const filteredColleges = getFilteredColleges();
+          let visibleCount = filteredColleges.length;
+          let visibleBookCount = 0;
+
+          filteredColleges.forEach((collegeData) => {
+              visibleBookCount += countVisibleBooks(collegeData);
+          });
+
+          renderColleges(filteredColleges);
+          
+          const summaryP = document.getElementById('resourceSummary');
+          if (summaryP) {
+              summaryP.textContent = `${visibleCount} college${visibleCount !== 1 ? 's' : ''} and ${visibleBookCount} case book${visibleBookCount !== 1 ? 's' : ''} shown.`;
+          }
+      }
+
+function renderColleges(filteredColleges = COLLEGES_DATA) {
+          container.innerHTML = '';
+          
+          filteredColleges.forEach(collegeData => {
+              const credits = getCollegeCredits(collegeData.name);
+              const card = document.createElement('div');
+              card.className = 'college-card glass-card';
+              card.style.padding = '32px';
+              card.style.borderRadius = 'var(--radius-xl)';
+              card.style.display = 'grid';
+              card.style.gridTemplateColumns = '180px minmax(220px, 1fr) 360px';
+              card.style.gap = '24px';
+              card.style.alignItems = 'center';
+              card.style.background = 'white';
+              card.style.overflow = 'visible';
+              
+              const leftDiv = document.createElement('div');
+              leftDiv.style.display = 'flex';
+              leftDiv.style.flexDirection = 'column';
+              leftDiv.style.gap = '8px';
+              leftDiv.style.width = '180px';
+              leftDiv.style.minWidth = '180px';
+              leftDiv.style.alignItems = 'center';
+              
+              const badge1 = document.createElement('span');
+              badge1.style.background = 'var(--accent-soft)';
+              badge1.style.color = 'var(--accent-deep)';
+              badge1.style.padding = '8px 14px';
+              badge1.style.borderRadius = '22px';
+              badge1.style.fontSize = '0.8rem';
+              badge1.style.fontWeight = '600';
+              badge1.style.textAlign = 'center';
+              badge1.style.lineHeight = '1.35';
+              badge1.style.whiteSpace = 'normal';
+              badge1.style.wordBreak = 'break-word';
+              badge1.style.width = '100%';
+              badge1.textContent = credits.society;
+
+              const socialRow = document.createElement('div');
+              socialRow.style.display = 'flex';
+              socialRow.style.gap = '8px';
+              socialRow.style.alignItems = 'center';
+              socialRow.style.justifyContent = 'center';
+              socialRow.style.width = '100%';
+              socialRow.appendChild(createSocialIcon('linkedin', credits.linkedin));
+              socialRow.appendChild(createSocialIcon('instagram', credits.instagram));
+              
+              leftDiv.appendChild(badge1);
+              leftDiv.appendChild(socialRow);
+              
+              const midDiv = document.createElement('div');
+              midDiv.style.paddingRight = '0';
+              midDiv.style.minWidth = '0';
+              midDiv.style.maxWidth = '100%';
+              
+              const title = document.createElement('h3');
+              title.style.margin = '0 0 8px 0';
+              title.style.fontSize = '1.4rem';
+              title.style.fontFamily = "'Space Grotesk', sans-serif";
+              title.style.fontWeight = '700';
+              title.textContent = collegeData.name;
+              
+              const desc = document.createElement('p');
+              desc.style.margin = '0';
+              desc.style.color = 'var(--muted)';
+              desc.style.fontSize = '1rem';
+              desc.style.maxWidth = '100%';
+              desc.style.lineHeight = '1.6';
+              desc.textContent = `Browse available case books from ${collegeData.name} by clicking a year on the right.`;
+              
+              midDiv.appendChild(title);
+              midDiv.appendChild(desc);
+              
+              const yearsDiv = document.createElement('div');
+              yearsDiv.className = 'years-row';
+              yearsDiv.style.display = 'flex';
+              yearsDiv.style.gap = '12px';
+              yearsDiv.style.alignItems = 'center';
+              yearsDiv.style.justifyContent = 'flex-end';
+              yearsDiv.style.flexWrap = 'nowrap';
+              yearsDiv.style.minWidth = '360px';
+              yearsDiv.style.width = '360px';
+              yearsDiv.style.marginLeft = 'auto';
+              yearsDiv.style.overflow = 'visible';
+              
+              const maxVisible = 5;
+              const availableYears = getVisibleYears(collegeData);
+              const visibleYears = availableYears.slice(0, maxVisible);
+              const hiddenYears = availableYears.slice(maxVisible);
+              
+              visibleYears.forEach(year => {
+                  const btn = createYearButton(collegeData.name, year, collegeData.files[year]);
+                  yearsDiv.appendChild(btn);
+              });
+              
+              if (hiddenYears.length > 0) {
+                  const moreWrapper = document.createElement('div');
+                  moreWrapper.style.position = 'relative';
+                  moreWrapper.className = 'dropdown-wrapper';
+                  moreWrapper.style.flex = '0 0 auto';
+                  
+                  const moreBtn = document.createElement('button');
+                  moreBtn.className = 'more-btn';
+                  moreBtn.style.width = '56px';
+                  moreBtn.style.height = '56px';
+                  moreBtn.style.borderRadius = '50%';
+                  moreBtn.style.border = inactiveStyle;
+                  moreBtn.style.background = 'transparent';
+                  moreBtn.style.color = 'var(--muted)';
+                  moreBtn.style.fontWeight = '500';
+                  moreBtn.style.cursor = 'pointer';
+                  moreBtn.style.display = 'flex';
+                  moreBtn.style.alignItems = 'center';
+                  moreBtn.style.justifyContent = 'center';
+                  moreBtn.style.padding = '0';
+                  moreBtn.setAttribute('aria-label', `Show ${hiddenYears.length} more year options`);
+                  moreBtn.innerHTML = `
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  `;
+                  
+                  const dropdown = document.createElement('div');
+                  dropdown.className = 'years-dropdown hidden-dropdown';
+                  dropdown.style.position = 'absolute';
+                  dropdown.style.top = 'calc(100% + 8px)';
+                  dropdown.style.right = '0';
+                  dropdown.style.background = '#ffffff';
+                  dropdown.style.backdropFilter = 'none';
+                  dropdown.style.border = '1px solid rgba(0, 0, 0, 0.08)';
+                  dropdown.style.borderRadius = 'var(--radius-lg)';
+                  dropdown.style.padding = '12px';
+                  dropdown.style.display = 'none';
+                  dropdown.style.flexDirection = 'column';
+                  dropdown.style.gap = '8px';
+                  dropdown.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+                  dropdown.style.zIndex = '100';
+                  dropdown.style.minWidth = '120px';
+                  
+                  hiddenYears.forEach(year => {
+                      const btn = createYearButton(collegeData.name, year, collegeData.files[year]);
+                      dropdown.appendChild(btn);
+                  });
+                  
+                  moreWrapper.appendChild(moreBtn);
+                  moreWrapper.appendChild(dropdown);
+                  yearsDiv.appendChild(moreWrapper);
+              }
+              
+              card.appendChild(leftDiv);
+              card.appendChild(midDiv);
+              card.appendChild(yearsDiv);
+              
+              container.appendChild(card);
+          });
+      }
+
+      function updateSelection(college, yearLabel, file) {
+          const selTitle = document.getElementById('selTitle');
+          const selDesc = document.getElementById('selDesc');
+          const selPill = document.getElementById('selPill');
+          const selMeta = document.getElementById('selMeta');
+          const selBtn = document.getElementById('selBtn');
+          const titleText = `${college} ${yearLabel}`;
+
+          selTitle.textContent = titleText;
+          if (titleText.length >= 22) {
+              selTitle.style.fontSize = '1.35rem';
+          } else if (titleText.length >= 18) {
+              selTitle.style.fontSize = '1.55rem';
+          } else {
+              selTitle.style.fontSize = '1.8rem';
+          }
+          selDesc.textContent = `Consulting Case Book from ${college} for the year ${yearLabel}.`;
+          selPill.style.display = 'none';
+          selPill.textContent = '';
+          
+          if (file && file !== 'dummy.pdf') {
+              selMeta.textContent = '';
+              selBtn.className = 'button button-primary open-pdf-btn';
+              selBtn.style.background = 'var(--accent)';
+              selBtn.style.cursor = 'pointer';
+              selBtn.style.pointerEvents = 'auto';
+              
+              selBtn.setAttribute('data-file', file);
+              selBtn.setAttribute('data-title', `${college} Consulting Case Book`);
+              selBtn.setAttribute('data-meta', `${college} • ${yearLabel}`);
+              selBtn.onclick = () => {
+                  if (window.openMcCasePdf) {
+                      window.openMcCasePdf(file, `${college} Consulting Case Book`, `${college} • ${yearLabel}`);
+                  } else {
+                      alert(window.__pdfModalError || 'PDF viewer could not be opened.');
+                  }
+              };
+          } else {
+              selMeta.textContent = '';
+              selBtn.className = 'button';
+              selBtn.style.background = '#95c8a7';
+              selBtn.style.cursor = 'default';
+              selBtn.style.pointerEvents = 'none';
+              selBtn.removeAttribute('data-file');
+              selBtn.onclick = null;
+          }
+      }
+
+      function activateButton(btn) {
+          document.querySelectorAll('.year-button:not(.ab-option)').forEach(b => {
+              b.style.border = inactiveStyle;
+              b.style.background = inactiveBg;
+              b.style.color = inactiveColor;
+          });
+          btn.style.border = activeStyle;
+          btn.style.background = activeBg;
+          btn.style.color = activeColor;
+      }
+
+      function closeAllDropdowns() {
+          document.querySelectorAll('.hidden-dropdown').forEach(d => d.style.display = 'none');
+          document.querySelectorAll('.college-card').forEach(c => c.style.zIndex = '1');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+          try {
+              populateFilters();
+              renderColleges();
+              applyFilters();
+              
+              document.getElementById('searchInput').addEventListener('input', (e) => {
+                  currentSearchQuery = e.target.value.toLowerCase();
+                  applyFilters();
+              });
+          } catch(err) {
+              document.body.innerHTML += `<div style="position:fixed;top:0;left:0;z-index:9999;background:red;color:white;padding:20px;font-family:monospace;white-space:pre-wrap;">${err.stack}</div>`;
+          }
+      });
+
+      document.addEventListener('click', (e) => {
+ 
+          // Handle Filter Dropdowns
+          const collBtn = e.target.closest('#collegeDropdownBtn');
+          if (collBtn) {
+              e.stopPropagation();
+              const menu = document.getElementById('collegeFilterMenu');
+              const isHidden = menu.style.display === 'none';
+              closeAllDropdowns();
+              if (isHidden) menu.style.display = 'flex';
+              return;
+          }
+          const yearBtn = e.target.closest('#yearDropdownBtn');
+          if (yearBtn) {
+              e.stopPropagation();
+              const menu = document.getElementById('yearFilterMenu');
+              const isHidden = menu.style.display === 'none';
+              closeAllDropdowns();
+              if (isHidden) menu.style.display = 'flex';
+              return;
+          }
+          
+          const filterOpt = e.target.closest('.filter-option');
+          if (filterOpt) {
+              const type = filterOpt.dataset.type;
+              const val = filterOpt.dataset.val;
+              if (type === 'college') {
+                  currentCollegeFilter = val;
+                  document.getElementById('collegeFilterVal').textContent = val;
+              } else if (type === 'year') {
+                  currentYearFilter = val;
+                  document.getElementById('yearFilterVal').textContent = val;
+              }
+              applyFilters();
+              closeAllDropdowns();
+              return;
+          }
+         if (!e.target.closest('.more-btn') && !e.target.closest('.year-button')) {
+              closeAllDropdowns();
+          }
+
+          const moreBtn = e.target.closest('.more-btn');
+          if (moreBtn) {
+              e.stopPropagation();
+              const dropdown = moreBtn.nextElementSibling;
+              const isHidden = dropdown.style.display === 'none';
+              closeAllDropdowns();
+              if (isHidden) {
+                  dropdown.style.display = 'flex';
+                  moreBtn.closest('.college-card').style.zIndex = '50';
+              }
+              return;
+          }
+
+          const yearButton = e.target.closest('.year-button');
+          if (yearButton) {
+              if (yearButton.classList.contains('ab-option')) {
+                  const college = yearButton.dataset.college;
+                  const year = yearButton.dataset.year;
+                  const version = yearButton.dataset.version;
+                  const file = yearButton.dataset.file;
+                  
+                  const parentRow = yearButton.closest('.years-row') || yearButton.closest('.hidden-dropdown');
+                  if (parentRow) {
+                      const parentBtn = parentRow.querySelector(`.year-button[data-year="${year}"]:not(.ab-option)`);
+                      if (parentBtn) activateButton(parentBtn);
+                  }
+                  
+                  updateSelection(college, `${year}-${version}`, file);
+                  closeAllDropdowns();
+                  return;
+              }
+
+              const fileObjStr = yearButton.dataset.fileObj;
+              if (fileObjStr) {
+                  let abDropdown = yearButton.querySelector('.ab-dropdown');
+                  if (!abDropdown) {
+                      const fileObj = JSON.parse(fileObjStr);
+                      abDropdown = document.createElement('div');
+                      abDropdown.className = 'ab-dropdown hidden-dropdown';
+                      abDropdown.style.position = 'absolute';
+                      abDropdown.style.top = 'calc(100% + 8px)';
+                      abDropdown.style.left = '50%';
+                      abDropdown.style.transform = 'translateX(-50%)';
+                      abDropdown.style.background = '#ffffff';
+                      abDropdown.style.backdropFilter = 'none';
+                      abDropdown.style.border = '1px solid rgba(0, 0, 0, 0.08)';
+                      abDropdown.style.borderRadius = 'var(--radius-lg)';
+                      abDropdown.style.padding = '8px';
+                      abDropdown.style.display = 'none';
+                      abDropdown.style.flexDirection = 'column';
+                      abDropdown.style.gap = '4px';
+                      abDropdown.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+                      abDropdown.style.zIndex = '100';
+                      abDropdown.style.minWidth = '120px';
+                      
+                      Object.keys(fileObj).forEach(version => {
+                          const optBtn = document.createElement('button');
+                          optBtn.className = 'year-button ab-option';
+                          optBtn.textContent = `${yearButton.dataset.year}-${version}`;
+                          optBtn.style.padding = '8px 16px';
+                          optBtn.style.borderRadius = 'var(--radius-md)';
+                          optBtn.style.border = 'none';
+                          optBtn.style.background = 'transparent';
+                          optBtn.style.cursor = 'pointer';
+                          optBtn.style.fontSize = '0.9rem';
+                          optBtn.style.color = 'var(--text)';
+                          optBtn.style.textAlign = 'left';
+                          optBtn.style.transition = 'background 0.2s';
+                          optBtn.style.whiteSpace = 'nowrap';
+                          
+                          optBtn.dataset.college = yearButton.dataset.college;
+                          optBtn.dataset.year = yearButton.dataset.year;
+                          optBtn.dataset.version = version;
+                          optBtn.dataset.file = fileObj[version];
+
+                          if (!fileObj[version] || fileObj[version] === 'dummy.pdf') {
+                              optBtn.disabled = true;
+                              optBtn.style.opacity = '0.45';
+                              optBtn.style.cursor = 'not-allowed';
+                              optBtn.style.color = 'var(--muted)';
+                          }
+                          
+                          abDropdown.appendChild(optBtn);
+                      });
+                      yearButton.appendChild(abDropdown);
+                  }
+                  
+                  const isHidden = abDropdown.style.display === 'none';
+                  closeAllDropdowns();
+                  if (isHidden) {
+                      abDropdown.style.display = 'flex';
+                      yearButton.closest('.college-card').style.zIndex = '50';
+                  }
+              } else {
+                  activateButton(yearButton);
+                  updateSelection(yearButton.dataset.college, yearButton.dataset.year, yearButton.dataset.file);
+              }
+          }
+      });
+</script>
+  </body>
+</html>

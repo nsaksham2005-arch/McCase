@@ -1,0 +1,329 @@
+[
+  {
+    "name": "IIM Ahmedabad",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020",
+      "2019",
+      "2018"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Ahmedabad/2025.pdf",
+      "2024": "./Casebooks/IIM Ahmedabad/2024.pdf",
+      "2023": "./Casebooks/IIM Ahmedabad/2023.pdf",
+      "2022": "./Casebooks/IIM Ahmedabad/2022.pdf",
+      "2021": "./Casebooks/IIM Ahmedabad/2021.pdf",
+      "2020": "./Casebooks/IIM Ahmedabad/2020.pdf",
+      "2019": "./Casebooks/IIM Ahmedabad/2019.pdf",
+      "2018": "./Casebooks/IIM Ahmedabad/2018.pdf"
+    }
+  },
+  {
+    "name": "IIM Bangalore",
+    "years": [
+      "2025",
+      "2024",
+      "2022",
+      "2021"
+    ],
+    "files": {
+      "2025": {
+        "A": "./Casebooks/IIM Bangalore/2025-A.pdf",
+        "B": "./Casebooks/IIM Bangalore/2025-B.pdf"
+      },
+      "2024": {
+        "A": "./Casebooks/IIM Bangalore/2024-A.pdf",
+        "B": "./Casebooks/IIM Bangalore/2024-B.pdf"
+      },
+      "2022": {
+        "A": "./Casebooks/IIM Bangalore/2022-A.pdf",
+        "B": "./Casebooks/IIM Bangalore/2022-B.pdf"
+      },
+      "2021": {
+        "A": "./Casebooks/IIM Bangalore/2021-A.pdf",
+        "B": "./Casebooks/IIM Bangalore/2021-B.pdf"
+      }
+    }
+  },
+  {
+    "name": "IIM Calcutta",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Calcutta/2025.pdf",
+      "2024": "./Casebooks/IIM Calcutta/2024.pdf",
+      "2023": "./Casebooks/IIM Calcutta/2023.pdf",
+      "2022": "./Casebooks/IIM Calcutta/2022.pdf",
+      "2021": "./Casebooks/IIM Calcutta/2021.pdf",
+      "2020": "./Casebooks/IIM Calcutta/2020.pdf"
+    }
+  },
+  {
+    "name": "ISB",
+    "years": [
+      "2025",
+      "2023"
+    ],
+    "files": {
+      "2025": "./Casebooks/ISB/2025.pdf",
+      "2023": "./Casebooks/ISB/2023.pdf"
+    }
+  },
+  {
+    "name": "FMS",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2021",
+      "2020"
+    ],
+    "files": {
+      "2025": "./Casebooks/FMS/2025.pdf",
+      "2024": "./Casebooks/FMS/2024.pdf",
+      "2023": "./Casebooks/FMS/2023.pdf",
+      "2021": "./Casebooks/FMS/2021.pdf",
+      "2020": "./Casebooks/FMS/2020.pdf"
+    }
+  },
+  {
+    "name": "XLRI",
+    "years": [
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020",
+      "2019",
+      "2018"
+    ],
+    "files": {
+      "2024": "./Casebooks/XLRI/2024.pdf",
+      "2023": "./Casebooks/XLRI/2023.pdf",
+      "2022": "./Casebooks/XLRI/2022.pdf",
+      "2021": "./Casebooks/XLRI/2021.pdf",
+      "2020": "./Casebooks/XLRI/2020.pdf",
+      "2019": "./Casebooks/XLRI/2019.pdf",
+      "2018": "./Casebooks/XLRI/2018.pdf"
+    }
+  },
+  {
+    "name": "IIM Lucknow",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Lucknow/2025.pdf",
+      "2024": "./Casebooks/IIM Lucknow/2024.pdf",
+      "2023": "./Casebooks/IIM Lucknow/2023.pdf",
+      "2022": "./Casebooks/IIM Lucknow/2022.pdf",
+      "2021": "./Casebooks/IIM Lucknow/2021.pdf",
+      "2020": "./Casebooks/IIM Lucknow/2020.pdf"
+    }
+  },
+  {
+    "name": "MDI",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "files": {
+      "2025": "./Casebooks/MDI/2025.pdf",
+      "2024": "./Casebooks/MDI/2024.pdf",
+      "2023": "./Casebooks/MDI/2023.pdf",
+      "2022": "./Casebooks/MDI/2022.pdf"
+    }
+  },
+  {
+    "name": "IIM Kozhikode",
+    "years": [
+      "2025",
+      "2024",
+      "2022"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Kozhikode/2025.pdf",
+      "2024": "./Casebooks/IIM Kozhikode/2024.pdf",
+      "2022": "./Casebooks/IIM Kozhikode/2022.pdf"
+    }
+  },
+  {
+    "name": "IIM Indore",
+    "years": [
+      "2025",
+      "2024",
+      "2023"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Indore/2025.pdf",
+      "2024": "./Casebooks/IIM Indore/2024.pdf",
+      "2023": "./Casebooks/IIM Indore/2023.pdf"
+    }
+  },
+  {
+    "name": "BITSOM",
+    "years": [
+      "2023"
+    ],
+    "files": {
+      "2023": "./Casebooks/BITSOM/2023.pdf"
+    }
+  },
+  {
+    "name": "SRCC",
+    "years": [
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021"
+    ],
+    "files": {
+      "2025": "./Casebooks/SRCC/2025.pdf",
+      "2024": "./Casebooks/SRCC/2024.pdf",
+      "2023": "./Casebooks/SRCC/2023.pdf",
+      "2022": "./Casebooks/SRCC/2022.pdf",
+      "2021": "./Casebooks/SRCC/2021.pdf"
+    }
+  },
+  {
+    "name": "IIT Delhi",
+    "years": [
+      "2025"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIT Delhi/2025.pdf"
+    }
+  },
+  {
+    "name": "IIT Bombay",
+    "years": [
+      "2025"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIT Bombay/2025.pdf"
+    }
+  },
+  {
+    "name": "Hindu College",
+    "years": [
+      "2024",
+      "2021"
+    ],
+    "files": {
+      "2024": "./Casebooks/Hindu College/2024.pdf",
+      "2021": "./Casebooks/Hindu College/2021.pdf"
+    }
+  },
+  {
+    "name": "IIM Udaipur",
+    "years": [
+      "2025",
+      "2023",
+      "2021"
+    ],
+    "files": {
+      "2025": "./Casebooks/IIM Udaipur/2025.pdf",
+      "2023": "./Casebooks/IIM Udaipur/2023.pdf",
+      "2021": "./Casebooks/IIM Udaipur/2021.pdf"
+    }
+  },
+  {
+    "name": "IIM Rohtak",
+    "years": [
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "files": {
+      "2024": "./Casebooks/IIM Rohtak/2024.pdf",
+      "2023": "./Casebooks/IIM Rohtak/2023.pdf",
+      "2022": "./Casebooks/IIM Rohtak/2022.pdf"
+    }
+  },
+  {
+    "name": "IIM Visakhapatnam",
+    "years": [
+      "2024",
+      "2023"
+    ],
+    "files": {
+      "2024": "./Casebooks/IIM Visakhapatnam/2024.pdf",
+      "2023": "./Casebooks/IIM Visakhapatnam/2023.pdf"
+    }
+  },
+  {
+    "name": "DTU",
+    "years": [
+      "2025",
+      "2023",
+      "2022",
+      "2021"
+    ],
+    "files": {
+      "2025": "./Casebooks/DTU/2025.pdf",
+      "2023": "./Casebooks/DTU/2023.pdf",
+      "2022": "./Casebooks/DTU/2022.pdf",
+      "2021": "./Casebooks/DTU/2021.pdf"
+    }
+  },
+  {
+    "name": "IIM Raipur",
+    "years": [
+      "2024",
+      "2023"
+    ],
+    "files": {
+      "2024": "./Casebooks/IIM Raipur/2024.pdf",
+      "2023": "./Casebooks/IIM Raipur/2023.pdf"
+    }
+  },
+  {
+    "name": "IIM Ranchi",
+    "years": [
+      "2023"
+    ],
+    "files": {
+      "2023": "./Casebooks/IIM Ranchi/2023.pdf"
+    }
+  },
+  {
+    "name": "Ramjas College",
+    "years": [
+      "2023",
+      "2022"
+    ],
+    "files": {
+      "2023": "./Casebooks/Ramjas College/2023.pdf",
+      "2022": "./Casebooks/Ramjas College/2022.pdf"
+    }
+  },
+  {
+    "name": "IIM Bodh Gaya",
+    "years": [
+      "2024",
+      "2023"
+    ],
+    "files": {
+      "2024": "./Casebooks/IIM Bodh Gaya/2024.pdf",
+      "2023": "./Casebooks/IIM Bodh Gaya/2023.pdf"
+    }
+  }
+]

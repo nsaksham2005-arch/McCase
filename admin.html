@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>McCase | Admin</title>
+    <meta
+      name="description"
+      content="McCase admin dashboard for saving case-book metadata and pasted file view links into the public catalog."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./site-config.js"></script>
+  </head>
+  <body>
+    <div class="page-shell admin-shell">
+      <header class="hero contact-hero">
+        <nav class="topbar">
+          <a class="brand" href="./index.html" aria-label="McCase home">
+            <img class="brand-logo" src="./logos/mccaselogo.png" alt="McCase" />
+          </a>
+          <div class="topbar-links">
+            <a href="./index.html#library">Repository</a>
+            <a href="./contact.html">Contact Us</a>
+            <a href="./admin.html">Admin</a>
+          </div>
+        </nav>
+
+        <section class="contact-intro admin-intro" id="top">
+          <div class="hero-copy">
+            <p class="eyebrow">Admin dashboard</p>
+            <h1>Add case books by pasting the file link.</h1>
+            <p class="hero-text">
+              This version keeps the flow simple: upload your PDF anywhere you want, paste the public
+              view link here, and save the metadata into the McCase catalog.
+            </p>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="admin-grid">
+          <section class="admin-panel glass-card">
+            <div class="admin-panel-head">
+              <p class="eyebrow">Upload form</p>
+              <h2 id="adminFormTitle">New case book</h2>
+            </div>
+            <form id="adminForm" class="contact-form admin-form">
+              <input type="hidden" name="rowId" />
+              <label>
+                <span>College</span>
+                <select name="collegeSelect" id="adminCollegeSelect" required>
+                  <option value="">Select a college</option>
+                  <option value="__new__">New college</option>
+                </select>
+              </label>
+              <label id="adminCollegeCustomWrap" class="admin-conditional-field is-hidden">
+                <span>New college name</span>
+                <input type="text" name="collegeCustom" placeholder="e.g. IIM Ahmedabad" />
+              </label>
+              <label>
+                <span>Year</span>
+                <select name="year" id="adminYearSelect" required>
+                  <option value="">Select a year</option>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                </select>
+              </label>
+              <label>
+                <span>Title</span>
+                <input type="text" name="title" placeholder="Case book title" required />
+              </label>
+              <label>
+                <span>Description</span>
+                <textarea name="description" rows="5" placeholder="Short summary for the repository card." required></textarea>
+              </label>
+              <label>
+                <span>Tags</span>
+                <input type="text" name="tags" placeholder="Comma separated: Profitability, Market Entry, PE" />
+              </label>
+              <label>
+                <span>Public view link</span>
+                <input type="url" name="downloadUrl" placeholder="Paste the public view link" required />
+              </label>
+              <div class="admin-actions">
+                <button id="adminSubmitButton" class="button button-primary submit-button" type="submit">Save to catalog</button>
+                <button id="adminCancelButton" class="button button-secondary submit-button is-hidden" type="button">Cancel edit</button>
+              </div>
+            </form>
+            <p id="adminStatus" class="admin-status">Waiting for upload.</p>
+            <div id="adminResult" class="admin-result is-hidden"></div>
+          </section>
+        </section>
+
+        <section class="admin-library glass-card">
+          <div class="admin-library-head">
+            <div>
+              <p class="eyebrow">Published entries</p>
+              <h2>Manage live case books</h2>
+            </div>
+            <p id="adminCatalogMeta" class="admin-library-meta">Loading catalog...</p>
+          </div>
+          <div id="adminPublishedList" class="admin-published-list">
+            <p class="admin-empty-state">Loading published entries...</p>
+          </div>
+        </section>
+
+        <section class="closing-mark">
+          <p>More things coming soon</p>
+          <div class="closing-brand" aria-label="McCase">
+            <img class="closing-brand-logo" src="./logos/mccaselogo.png" alt="McCase" />
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./admin.js"></script>
+  </body>
+</html>

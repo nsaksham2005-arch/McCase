@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button id="selBtn" class="button button-primary open-pdf-btn" data-file="dummy.pdf" data-title="Title" data-meta="Meta">PDF Viewer</button>
+<script>
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".open-pdf-btn");
+  if (btn) {
+    e.preventDefault();
+    console.log("Clicked! File:", btn.dataset.file);
+  }
+});
+</script>
+</body>
+</html>
